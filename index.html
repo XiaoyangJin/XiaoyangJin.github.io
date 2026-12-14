@@ -1,0 +1,371 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Xiaoyang Jin · Youth Development &amp; Family Sciences</title>
+<meta name="description" content="Xiaoyang Jin — PhD student at the University of Florida studying adolescent well-being with passive smartphone sensing, GPS mobility, and natural language processing.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#f7f3ec;        /* warm beige */
+    --bg-alt:#efeae0;    /* deeper beige */
+    --card:#fbf9f5;
+    --sage:#8fa98b;      /* light green accent */
+    --sage-deep:#5d7a5a;
+    --sage-soft:#dfe8db;
+    --gray:#e6e4df;      /* light gray */
+    --ink:#2f332e;
+    --muted:#6f716b;
+    --line:#ddd8cd;
+    --radius:14px;
+    --maxw:980px;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth;scroll-padding-top:72px}
+  body{background:var(--bg);color:var(--ink);font-family:'Inter',system-ui,sans-serif;font-size:16px;line-height:1.65;-webkit-font-smoothing:antialiased}
+  a{color:var(--sage-deep);text-decoration:none}
+  a:hover{text-decoration:underline;text-underline-offset:3px}
+  h1,h2,h3{font-family:'Fraunces',Georgia,serif;font-weight:500;letter-spacing:-0.01em}
+
+  /* nav */
+  nav{position:sticky;top:0;z-index:10;background:rgba(247,243,236,.88);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+  .nav-inner{max-width:var(--maxw);margin:0 auto;padding:14px 24px;display:flex;align-items:center;justify-content:space-between;gap:16px}
+  .brand{font-family:'Fraunces',serif;font-size:1.15rem;color:var(--ink);font-weight:500}
+  .brand:hover{text-decoration:none}
+  .nav-links{display:flex;gap:22px;list-style:none;font-size:.9rem}
+  .nav-links a{color:var(--muted)}
+  .nav-links a:hover{color:var(--sage-deep);text-decoration:none}
+  .menu-btn{display:none;background:none;border:1px solid var(--line);border-radius:8px;padding:6px 10px;font:inherit;color:var(--ink);cursor:pointer}
+
+  main{max-width:var(--maxw);margin:0 auto;padding:0 24px}
+  section{padding:72px 0;border-bottom:1px solid var(--line)}
+  section:last-of-type{border-bottom:none}
+  .eyebrow{font-size:.78rem;letter-spacing:.14em;text-transform:uppercase;color:var(--sage-deep);font-weight:600;margin-bottom:10px}
+  h2{font-size:2rem;margin-bottom:28px}
+
+  /* hero */
+  .hero{display:grid;grid-template-columns:250px 1fr;gap:56px;align-items:center;padding:80px 0 72px}
+  .portrait{width:250px;height:330px;border-radius:125px 125px 16px 16px;background:var(--sage-soft);box-shadow:0 0 0 8px var(--card),0 0 0 9px var(--line),0 18px 40px -18px rgba(60,70,55,.35);overflow:hidden}
+  .portrait img{width:100%;height:100%;object-fit:cover;object-position:50% 15%;display:block}
+
+  /* outside the lab */
+  .life{display:grid;grid-template-columns:1fr 1.1fr;gap:48px;align-items:center}
+  .life figure{position:relative}
+  .life img{width:100%;border-radius:18px;display:block;box-shadow:0 18px 40px -20px rgba(60,70,55,.4)}
+  .life figcaption{position:absolute;left:16px;bottom:16px;background:rgba(251,249,245,.92);padding:6px 14px;border-radius:999px;font-size:.82rem;color:var(--sage-deep);font-weight:500}
+  .life p{margin-bottom:14px}
+  .life .paw{font-family:'Fraunces',serif;font-size:1.35rem;margin-bottom:12px}
+  .hero h1{font-size:3rem;line-height:1.1;margin-bottom:8px}
+  .hero .role{color:var(--muted);font-size:1.05rem;margin-bottom:20px}
+  .hero p.bio{max-width:58ch;margin-bottom:24px}
+  .links{display:flex;flex-wrap:wrap;gap:10px}
+  .btn{display:inline-flex;align-items:center;gap:8px;padding:9px 16px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--ink);font-size:.9rem;font-weight:500;transition:all .2s}
+  .btn:hover{border-color:var(--sage);background:var(--sage-soft);text-decoration:none}
+  .btn.primary{background:var(--sage-deep);border-color:var(--sage-deep);color:#fff}
+  .btn.primary:hover{background:#4e6a4b}
+  .btn svg{width:16px;height:16px}
+
+  /* interests */
+  .tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:4px}
+  .tag{background:var(--sage-soft);color:var(--sage-deep);font-size:.82rem;padding:5px 12px;border-radius:999px;font-weight:500}
+
+  /* research cards */
+  .grid{display:grid;grid-template-columns:repeat(2,1fr);gap:18px}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:24px}
+  .card h3{font-size:1.2rem;margin-bottom:8px}
+  .card p{color:var(--muted);font-size:.94rem}
+  .card .meta{font-size:.8rem;color:var(--sage-deep);font-weight:600;margin-bottom:6px;letter-spacing:.02em}
+
+  /* timeline lists */
+  .item{display:grid;grid-template-columns:150px 1fr;gap:24px;padding:18px 0;border-top:1px solid var(--line)}
+  .item:first-child{border-top:none;padding-top:0}
+  .item .when{color:var(--muted);font-size:.88rem;padding-top:2px}
+  .item h3{font-family:'Inter',sans-serif;font-size:1rem;font-weight:600;margin-bottom:2px}
+  .item .sub{color:var(--muted);font-size:.92rem}
+  .item ul{margin:8px 0 0 18px;color:var(--ink);font-size:.93rem}
+  .item li{margin-bottom:4px}
+
+  /* publications */
+  .pubs{list-style:none;counter-reset:pub}
+  .pubs li{counter-increment:pub;position:relative;padding:16px 0 16px 44px;border-top:1px solid var(--line);font-size:.95rem}
+  .pubs li:first-child{border-top:none}
+  .pubs li::before{content:counter(pub);position:absolute;left:0;top:16px;width:28px;height:28px;border-radius:50%;background:var(--gray);color:var(--muted);font-size:.8rem;font-weight:600;display:flex;align-items:center;justify-content:center}
+  .pubs .title{font-weight:600;display:block;margin:2px 0}
+  .pubs .me{font-weight:600;text-decoration:underline;text-decoration-color:var(--sage);text-underline-offset:3px}
+  .status{display:inline-block;font-size:.74rem;padding:2px 10px;border-radius:999px;background:var(--gray);color:var(--muted);font-weight:500;margin-top:4px}
+  .status.review{background:var(--sage-soft);color:var(--sage-deep)}
+
+  .two-col{display:grid;grid-template-columns:1fr 1fr;gap:48px}
+  h3.block{font-size:1.3rem;margin-bottom:16px}
+
+  .award{background:var(--card);border:1px solid var(--line);border-left:4px solid var(--sage);border-radius:10px;padding:16px 20px;margin-bottom:12px}
+  .award h3{font-family:'Inter',sans-serif;font-size:.98rem;font-weight:600}
+  .award h3 a{color:var(--ink)}
+  .award h3 a:hover{color:var(--sage-deep)}
+  .award .sub{color:var(--muted);font-size:.88rem}
+
+  .skills{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+  .skills .card h3{font-size:1.05rem;margin-bottom:12px}
+
+  .contact{text-align:center;padding:80px 0}
+  .contact p{color:var(--muted);max-width:52ch;margin:0 auto 24px}
+  .contact .links{justify-content:center}
+
+  footer{background:var(--bg-alt);text-align:center;padding:28px 24px;color:var(--muted);font-size:.85rem}
+
+  @media (max-width:820px){
+    .nav-links{display:none;position:absolute;top:100%;left:0;right:0;flex-direction:column;gap:0;background:var(--bg);border-bottom:1px solid var(--line);padding:8px 24px}
+    .nav-links.open{display:flex}
+    .nav-links li a{display:block;padding:10px 0}
+    .menu-btn{display:block}
+    .hero{grid-template-columns:1fr;text-align:center;gap:28px;padding:56px 0}
+    .portrait{margin:0 auto;width:200px;height:264px;border-radius:100px 100px 14px 14px}
+    .life{grid-template-columns:1fr;gap:28px}
+    .hero h1{font-size:2.3rem}
+    .hero p.bio{margin-left:auto;margin-right:auto}
+    .hero .links,.hero .tags{justify-content:center}
+    .grid,.two-col,.skills{grid-template-columns:1fr}
+    .item{grid-template-columns:1fr;gap:4px}
+    section{padding:56px 0}
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-inner">
+    <a class="brand" href="#top">Xiaoyang Jin</a>
+    <button class="menu-btn" aria-label="Menu" onclick="document.querySelector('.nav-links').classList.toggle('open')">Menu</button>
+    <ul class="nav-links" onclick="this.classList.remove('open')">
+      <li><a href="#research">Research</a></li>
+      <li><a href="#publications">Publications</a></li>
+      <li><a href="#presentations">Talks</a></li>
+      <li><a href="#awards">Awards</a></li>
+      <li><a href="#teaching">Teaching &amp; Service</a></li>
+      <li><a href="#life">Life</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </div>
+</nav>
+
+<main id="top">
+
+  <!-- HERO -->
+  <header class="hero">
+    <div class="portrait"><img src="photo.jpg" alt="Xiaoyang Jin"></div>
+    <div>
+      <h1>Xiaoyang Jin</h1>
+      <div class="role">PhD Student, Youth Development &amp; Family Sciences · University of Florida</div>
+      <p class="bio">
+        I study how adolescents' everyday digital lives relate to their emotional well-being. My work combines
+        passive smartphone sensing, GPS mobility, and natural language processing with intensive longitudinal
+        methods to understand daily mood and mental health in naturalistic settings. Before my PhD, I trained in
+        theoretical physics (Nankai University) and software engineering (Northeastern University).
+      </p>
+      <div class="links">
+        <a class="btn primary" href="mailto:xiaoyangjin@ufl.edu">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 6-10 7L2 6"/></svg>
+          Email
+        </a>
+        <a class="btn" href="https://www.linkedin.com/in/xiaoyangjin4/" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13zM7.12 20.45H3.56V9h3.56v11.45z"/></svg>
+          LinkedIn
+        </a>
+        <a class="btn" href="https://github.com/XiaoyangJin" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 .5a12 12 0 0 0-3.8 23.39c.6.11.82-.26.82-.58v-2.03c-3.34.73-4.04-1.61-4.04-1.61-.55-1.39-1.33-1.76-1.33-1.76-1.09-.74.08-.73.08-.73 1.2.09 1.84 1.24 1.84 1.24 1.07 1.83 2.81 1.3 3.5 1 .1-.78.42-1.3.76-1.6-2.67-.3-5.47-1.33-5.47-5.93 0-1.31.47-2.38 1.24-3.22-.13-.3-.54-1.52.12-3.18 0 0 1-.32 3.3 1.23a11.5 11.5 0 0 1 6 0c2.28-1.55 3.29-1.23 3.29-1.23.66 1.66.25 2.88.12 3.18.77.84 1.23 1.91 1.23 3.22 0 4.61-2.81 5.62-5.48 5.92.43.37.82 1.1.82 2.22v3.29c0 .32.22.7.83.58A12 12 0 0 0 12 .5z"/></svg>
+          GitHub
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <!-- RESEARCH -->
+  <section id="research">
+    <div class="eyebrow">Research</div>
+    <h2>What I work on</h2>
+    <div class="tags" style="margin-bottom:28px">
+      <span class="tag">Adolescent mental health</span>
+      <span class="tag">Passive smartphone sensing</span>
+      <span class="tag">GPS mobility</span>
+      <span class="tag">Natural language processing</span>
+      <span class="tag">Intensive longitudinal methods</span>
+      <span class="tag">Machine learning</span>
+      <span class="tag">Prevention science</span>
+    </div>
+    <div class="grid">
+      <div class="card">
+        <div class="meta">Passive sensing</div>
+        <h3>Everyday mobility &amp; well-being</h3>
+        <p>How the places adolescents go and the rhythms of their daily movement, captured passively through smartphones, relate to their emotional well-being in everyday life.</p>
+      </div>
+      <div class="card">
+        <div class="meta">Natural language processing</div>
+        <h3>Digital communication &amp; emotion</h3>
+        <p>Using computational language methods to understand how the way young people communicate in their digital lives connects to how they feel from day to day.</p>
+      </div>
+      <div class="card">
+        <div class="meta">Machine learning</div>
+        <h3>Early experiences &amp; individual differences</h3>
+        <p>Applying machine learning approaches to understand why early-life experiences shape development differently for different children.</p>
+      </div>
+      <div class="card">
+        <div class="meta">Research infrastructure</div>
+        <h3>Scalable data pipelines</h3>
+        <p>Building reproducible workflows for managing and processing large-scale, intensive longitudinal smartphone and survey data.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- PUBLICATIONS -->
+  <section id="publications">
+    <div class="eyebrow">Publications</div>
+    <h2>Manuscripts</h2>
+    <div class="grid">
+      <div class="card">
+        <div class="meta"><span class="status review">Under review</span></div>
+        <h3>1 manuscript under review</h3>
+      </div>
+      <div class="card">
+        <div class="meta"><span class="status">In preparation</span></div>
+        <h3>Manuscripts in preparation</h3>
+        <p>On passive GPS sensing and smartphone language in adolescent mental health.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- PRESENTATIONS -->
+  <section id="presentations">
+    <div class="eyebrow">Conference Presentations</div>
+    <h2>Talks &amp; posters</h2>
+    <div class="item">
+      <div class="when">Apr 2027</div>
+      <div><h3>Society for Research in Child Development (SRCD) Biennial Meeting</h3>
+        <div class="sub">Poster · Atlanta, GA</div>
+        <ul><li>Beyond Self-Report: Passive GPS Sensing of Daily Mobility and Emotional Well-Being in Adolescents</li></ul></div>
+    </div>
+    <div class="item">
+      <div class="when">Jul 2026</div>
+      <div><h3>31st International Congress of Applied Psychology</h3>
+        <div class="sub">Invited presentation (co-author) · Florence, Italy</div>
+        <ul><li>Exploring Links between Adolescent Smartphone Use and Mental Health in the United States</li></ul></div>
+    </div>
+    <div class="item">
+      <div class="when">May 2026</div>
+      <div><h3>Society for Prevention Research (SPR) 34th Annual Meeting</h3>
+        <div class="sub">Posters · Washington, DC</div>
+        <ul><li>GPS-based Spatial Mobility as a Marker for Youth Mental Health</li>
+            <li>Enhancing Emotion Detection in Text Messages through Semantic Role Labeling</li></ul></div>
+    </div>
+    <div class="item">
+      <div class="when">Mar 2026</div>
+      <div><h3>National AI Literacy Day @ University of Florida</h3>
+        <div class="sub">Poster · Gainesville, FL</div>
+        <ul><li>GPS-based Spatial Mobility as a Marker for Youth Mental Health</li></ul></div>
+    </div>
+  </section>
+
+  <!-- AWARDS + EDUCATION -->
+  <section id="awards">
+    <div class="two-col">
+      <div>
+        <div class="eyebrow">Honors &amp; Funding</div>
+        <h3 class="block">Awards</h3>
+        <div class="award"><h3><a href="https://education.ufl.edu/sespecs/2026/06/11/sespecs-school-psychology-graduate-students-win-national-competition/" target="_blank" rel="noopener">First Place, 20th Annual Sloboda and Bukoski SPR Cup ↗</a></h3>
+          <div class="sub">Society for Prevention Research · May 2026</div></div>
+        <div class="award"><h3>SPR / ECPN Travel Award</h3>
+          <div class="sub">Society for Prevention Research · May 2026</div></div>
+        <div class="award"><h3>Graduate Student Travel Support</h3>
+          <div class="sub">UF Research · May 2026</div></div>
+        <div class="award"><h3>SPR Cup Travel Support</h3>
+          <div class="sub">Dept. of Family, Youth &amp; Community Sciences, UF · May 2026</div></div>
+        <div class="award"><h3>Methodology Center Summer Institute Scholarship</h3>
+          <div class="sub">Purdue University · Jul 2025</div></div>
+      </div>
+      <div>
+        <div class="eyebrow">Education</div>
+        <h3 class="block">Degrees</h3>
+        <div class="item"><div class="when">2025 –</div>
+          <div><h3>PhD, Youth Development &amp; Family Sciences</h3><div class="sub">University of Florida</div></div></div>
+        <div class="item"><div class="when">2021 – 2024</div>
+          <div><h3>MS, Computer Software Engineering</h3><div class="sub">Northeastern University</div></div></div>
+        <div class="item"><div class="when">2016 – 2020</div>
+          <div><h3>BS, Theoretical Physics</h3><div class="sub">Nankai University</div></div></div>
+        <h3 class="block" style="margin-top:28px">Training</h3>
+        <div class="item"><div class="when">Jul 2025</div>
+          <div><h3>MCAP Summer Institute on Longitudinal Data Analysis</h3><div class="sub">Purdue University</div></div></div>
+        <div class="item"><div class="when">2024 – 2027</div>
+          <div><h3>AWS Certified Solutions Architect – Associate</h3><div class="sub">Amazon Web Services</div></div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TEACHING & SERVICE -->
+  <section id="teaching">
+    <div class="eyebrow">Teaching, Outreach &amp; Service</div>
+    <h2>Beyond research</h2>
+    <div class="item"><div class="when">Nov 2026</div>
+      <div><h3>Panelist, Prevention Science Research Panel</h3><div class="sub">UF Quest course · University of Florida</div></div></div>
+    <div class="item"><div class="when">Nov 2026</div>
+      <div><h3>Co-Presenter, 2026 SPR Cup Winners Showcase</h3><div class="sub">University of Florida</div></div></div>
+    <div class="item"><div class="when">Oct 2026</div>
+      <div><h3>Panelist, Prevention Science Panel</h3><div class="sub">FYC2331: An Ounce of Prevention · University of Florida</div></div></div>
+    <div class="item"><div class="when">Oct 2026</div>
+      <div><h3>Mentee Reviewer, SRCD 2027 Biennial Meeting</h3><div class="sub">Society for Research in Child Development</div></div></div>
+  </section>
+
+  <!-- SKILLS -->
+  <section id="skills">
+    <div class="eyebrow">Methods &amp; Tools</div>
+    <h2>Toolkit</h2>
+    <div class="skills">
+      <div class="card"><h3>Statistics &amp; ML</h3>
+        <div class="tags"><span class="tag">Multilevel models</span><span class="tag">Causal forests</span><span class="tag">LASSO</span><span class="tag">Random forest</span><span class="tag">XGBoost</span><span class="tag">Logistic regression</span></div></div>
+      <div class="card"><h3>Programming</h3>
+        <div class="tags"><span class="tag">Python</span><span class="tag">R</span><span class="tag">SQL</span><span class="tag">Java</span><span class="tag">JavaScript / TypeScript</span></div></div>
+      <div class="card"><h3>Data &amp; Engineering</h3>
+        <div class="tags"><span class="tag">Delta Sharing</span><span class="tag">AWS</span><span class="tag">Docker</span><span class="tag">PostgreSQL</span><span class="tag">React</span><span class="tag">Spring Boot</span></div></div>
+    </div>
+  </section>
+
+  <!-- OUTSIDE THE LAB -->
+  <section id="life">
+    <div class="eyebrow">Outside the Lab</div>
+    <h2>Off the clock</h2>
+    <div class="life">
+      <figure>
+        <img src="cat.jpg" alt="Pidan, a grey tabby cat with white paws, lounging on a rug">
+        <figcaption>Chief supervisor · Pidan</figcaption>
+      </figure>
+      <div>
+        <div class="paw">Meet my research supervisor.</div>
+        <p>When I'm not processing data or training models, I'm usually being closely supervised by
+          Pidan, who has strong opinions about keyboards and a perfect record of joining every Zoom meeting uninvited.</p>
+        <p>Away from the screen, you'll find me skiing in winter, swimming the rest of the year, painting, or
+          slowly working through a thousand-piece jigsaw puzzle.</p>
+        <div class="tags" style="margin-top:18px">
+          <span class="tag">⛷ Skiing</span><span class="tag">🏊 Swimming</span><span class="tag">🎨 Painting</span><span class="tag">🧩 Jigsaw puzzles</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section id="contact" class="contact">
+    <div class="eyebrow">Contact</div>
+    <h2>Get in touch</h2>
+    <p>I'm always happy to talk about adolescent well-being, digital phenotyping, and research collaborations.</p>
+    <div class="links">
+      <a class="btn primary" href="mailto:xiaoyangjin@ufl.edu">xiaoyangjin@ufl.edu</a>
+      <a class="btn" href="https://www.linkedin.com/in/xiaoyangjin4/" target="_blank" rel="noopener">LinkedIn</a>
+      <a class="btn" href="https://github.com/XiaoyangJin" target="_blank" rel="noopener">GitHub</a>
+    </div>
+  </section>
+</main>
+
+<footer>© <span id="yr">2026</span> Xiaoyang Jin · Gainesville, FL</footer>
+<script>document.getElementById('yr').textContent=new Date().getFullYear();</script>
+</body>
+</html>
